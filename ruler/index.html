@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>柱で測る積雪深</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#162f42;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:26px 22px 42px}header,.row,.bar,.choices{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,30px);letter-spacing:.02em;font-weight:730}h2{font-size:17px}
+header>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#mode{color:#166252;background:#dbefe7;padding:3px 10px;border-radius:4px;font-size:13px;font-weight:650}
+p,small,.quiet{color:#4a6476}small{font-size:13px}button,input,select,.file{font:inherit;color:inherit;border-radius:7px;background:#fff;border:1px solid #bdcad3;padding:6px 12px}
+button,.file,summary{cursor:pointer;font-size:14px;font-weight:600}button:hover,.file:hover{background:#edf6fc}button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid #e89b14;outline-offset:2px}button:disabled{cursor:default;opacity:.45}.file{position:relative;overflow:hidden;display:inline-flex;align-items:center}input[type=file]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.intro{margin:6px 0 16px}.bar{background:#fff;border:1px solid #d8e2e8;border-radius:12px;padding:13px 18px}.bar input{width:105px;font-weight:650;text-align:right;font-size:17px}.bar label{font-weight:600}
+#photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.photo{min-width:0;background:#fff;border:1px solid #d7e1e7;border-radius:12px;overflow:hidden}.row{padding:12px 14px}.choices{gap:7px;padding:11px 13px}.choices button{font-size:13px;padding:6px 10px}.choices button[aria-pressed=true],#save{color:white;background:#15547a;border-color:#15547a}.choices output{margin-left:auto;font-weight:700}.photo canvas{display:block;width:100%;height:auto;background:#e6eef3;touch-action:none;cursor:crosshair;outline-offset:-3px}.photo canvas:focus-visible{outline-offset:-3px}
+.result{border-radius:12px;background:#17384b;color:#fff;padding:17px 21px;display:grid;grid-template-columns:minmax(168px,auto) 1fr;gap:25px;align-items:center}.result small{color:#cfdee5}.result strong{display:block;font-size:30px;line-height:1.45;color:#9ff1df}.result p{color:#f1f7fa}.result b{font-weight:600}.guide{margin:12px 0 0;font-size:13px}#issue{color:#943100}details{margin-top:14px}summary{color:#224f6b}#record{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}#record>*{max-width:100%}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:16px 12px}#photos{grid-template-columns:1fr;gap:10px;margin:12px 0}.bar{padding:12px}.bar label{font-size:14px}.bar input{width:82px;padding:5px}.result{grid-template-columns:1fr;gap:7px;padding:15px}.intro{font-size:14px}.choices{padding:10px}.row{padding:9px 12px}.choices button{padding:6px 9px}h2{font-size:16px}}
+@media(pointer:coarse){button,.file,select,input{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>柱で測る積雪深</h1><span id="mode">練習用の図</span></div><button id="switch">写真で測る</button></header>
+<p class="intro">同じ柱の同じ目印から、地面と雪面までの長さを比べます。写真は端末の中だけで扱います。</p>
+<section class="bar">
+<label>地面から目印まで <input type="number" id="height" min="0.01" step="any" inputmode="decimal" placeholder="実寸" value="100"> cm</label>
+<small id="help">青い点は目印、橙色の点は地面・雪面です。</small>
+</section>
+<div id="photos"></div>
+<section class="result" aria-live="polite">
+<div><small id="label">積雪深の目安</small><strong id="depth">—</strong></div>
+<div><p id="formula"></p><small id="bounds"></small></div>
+</section>
+<p class="guide">点はドラッグで調整できます。点を選んでから図をクリックし、矢印キーで1ピクセルずつ微調整できます。</p>
+<p class="guide">同じ画角・倍率で撮った写真を使います。実寸が不明なら空欄にします。読み取り幅には、遠近による縮みや雪の吹きだまりの影響は含みません。</p>
+<p id="issue" role="alert"></p>
+<details id="export" hidden><summary>撮影時刻が分かる写真を採点用CSVに保存</summary>
+<div id="record">
+<select id="station" aria-label="地点"><option value="001">白樺公園</option><option value="002">西当別</option></select>
+<label>撮影日時（日本時間） <input id="at" type="datetime-local" step="1"></label>
+<button id="save" disabled>CSVを保存</button>
+</div><small>視聴時刻は使いません。実際の撮影日時を指定できる場合だけ保存してください。</small>
+</details>
+</main>
+<script src="measure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
